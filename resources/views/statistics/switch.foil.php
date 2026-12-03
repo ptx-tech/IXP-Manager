@@ -4,7 +4,7 @@
 ?>
 
 <?php $this->section( 'title' ) ?>
-    Switch Aggregate Graphs - <?= $t->ee( $t->switch->name ) ?> (<?= IXP\Services\Grapher\Graph::resolveCategory( $t->category ) ?>)
+    <?= __( 'Switch Aggregate Graphs - :switch (:category)', [ 'switch' => $t->ee( $t->switch->name ), 'category' => IXP\Services\Grapher\Graph::translateDesc( IXP\Services\Grapher\Graph::resolveCategory( $t->category ) ) ] ) ?>
 <?php $this->append() ?>
 
 <?php $this->section( 'content' ) ?>
@@ -14,7 +14,7 @@
 
             <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
                 <a class="navbar-brand" href="<?= route( "statistics@switch" ) ?>">
-                    Graph Options:
+                    <?= __( 'Graph Options:' ) ?>
                 </a>
 
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
@@ -26,7 +26,7 @@
                         <form class="navbar-form navbar-left form-inline d-block d-lg-flex">
                             <li class="nav-item">
                                 <div class="nav-link d-flex ">
-                                    <label for="switchid" class="col-sm-4 col-lg-4">Switch:</label>
+                                    <label for="switchid" class="col-sm-4 col-lg-4"><?= __( 'Switch:' ) ?></label>
                                     <select id="form-select-switchid" name="switchid" class="form-control">
                                         <?php foreach( $t->switches as $s ): ?>
                                             <option value="<?= $s->id ?>" <?= $t->switch->id !== $s->id ?: 'selected="selected"' ?>><?= $t->ee( $s->name ) ?></option>
@@ -36,9 +36,9 @@
                             </li>
                             <li class="nav-item">
                                 <div class="nav-link d-flex ">
-                                    <label for="category" class="col-sm-4 col-lg-6">Category:</label>
+                                    <label for="category" class="col-sm-4 col-lg-6"><?= __( 'Category:' ) ?></label>
                                     <select id="form-select-category" name="category" class="form-control">
-                                        <?php foreach( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS as $cvalue => $cname ): ?>
+                                        <?php foreach( IXP\Services\Grapher\Graph::translateDescs( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS ) as $cvalue => $cname ): ?>
                                             <option value="<?= $cvalue ?>" <?= $t->category !== $cvalue ?: 'selected="selected"' ?>><?= $cname ?></option>
                                         <?php endforeach; ?>
                                     </select>
@@ -54,7 +54,7 @@
                     <div class="col-md-12 col-lg-6 mt-4">
                         <div class="card">
                             <div class="card-header">
-                                <h3><?= IXP\Services\Grapher\Graph::resolvePeriod( $pvalue ) ?> Graph</h3>
+                                <h3><?= IXP\Services\Grapher\Graph::periodGraphTitle( $pvalue ) ?></h3>
                             </div>
                             <div class="card-body">
                                 <?= $t->graph->setPeriod( $pvalue )->renderer()->boxLegacy() ?>
@@ -70,9 +70,7 @@
         <div class="d-flex align-items-center">
             <div class="text-center"><i class="fa fa-info-circle fa-2x "></i></div>
             <div class="col-sm-12">
-                Switch graphs show all traffic handled by a given switch - a measure of <em>how busy</em> a switch is.
-                This includes traffic that originates, terminates and passes through a switch. More details in
-                <a href="https://docs.ixpmanager.org/latest/grapher/introduction/">the documentation</a>.
+                <?= __( 'Switch graphs show all traffic handled by a given switch - a measure of <em>how busy</em> a switch is. This includes traffic that originates, terminates and passes through a switch. More details in :link.', [ 'link' => '<a href="https://docs.ixpmanager.org/latest/grapher/introduction/">' . __( 'the documentation' ) . '</a>' ] ) ?>
             </div>
         </div>
     </div>
