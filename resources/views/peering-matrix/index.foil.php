@@ -4,7 +4,7 @@
 ?>
 
 <?php $this->section( 'page-header-preamble' ) ?>
-    Peering Matrix
+    <?= __( 'Peering Matrix' ) ?>
     <small><?= $t->ee( $t->vlans[ $t->vl ][ 'name' ] ) ?></small>
 <?php $this->append() ?>
 
@@ -189,23 +189,19 @@
                 <div class="col-sm-12">
                     <ul>
                         <li>
-                            bilat: <?= $bilat ?>, multilat: <?= $rspeer ?>
+                            <?= __( 'bilat: :bilat, multilat: :multilat', [ 'bilat' => $bilat, 'multilat' => $rspeer ] ) ?>
                         </li>
                         <li>
                             <?= __( 'Clicking the AS number in the table header will isolate that column. Clicking individual cells in the body will freeze the dynamic highlighting.' ) ?>
                         </li>
                         <li>
-                            Where a <?= $t->ee( config( "identity.orgname" ) ) ?> member is not listed on this peering matrix, it is because they are
-                            currently not actively peering at <?= $t->ee( config( "identity.orgname" ) ) ?>, or because they have opted out of presenting
-                            their peering information in this database.
+                            <?= __( 'Where a :ixp member is not listed on this peering matrix, it is because they are currently not actively peering at :ixp, or because they have opted out of presenting their peering information in this database.', [ 'ixp' => $t->ee( config( "identity.orgname" ) ) ] ) ?>
                         </li>
                         <li>
-                            This peering matrix is based on sflow traffic accounting data from the <?= $t->ee( config( "identity.orgname" ) ) ?> peering
-                            LANs and route server BGP peerings.
+                            <?= __( 'This peering matrix is based on sflow traffic accounting data from the :ixp peering LANs and route server BGP peerings.', [ 'ixp' => $t->ee( config( "identity.orgname" ) ) ] ) ?>
                         </li>
                         <li>
-                            This peering matrix only detects if there is bidirectional TCP flow between routers at
-                            <?= $t->ee( config( "identity.orgname" ) ) ?>. It cannot detect whether there are actually prefixes swapped between routers.
+                            <?= __( 'This peering matrix only detects if there is bidirectional TCP flow between routers at :ixp. It cannot detect whether there are actually prefixes swapped between routers.', [ 'ixp' => $t->ee( config( "identity.orgname" ) ) ] ) ?>
                         </li>
                     </ul>
                 </div>

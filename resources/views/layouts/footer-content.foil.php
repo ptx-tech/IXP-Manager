@@ -14,8 +14,7 @@
                     Copyright &copy; 2009 - <?= now()->format('Y') ?> Internet Neutral Exchange Association CLG
                 <?php endif; ?>
                 &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;
-                Discover IXP Manager at:
-
+                <?= __( 'Discover IXP Manager at:' ) ?>
                 <a href="https://www.ixpmanager.org/">
                     <i class="fa fa-globe fa-inverse mx-1"></i>
                 </a>

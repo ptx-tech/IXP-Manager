@@ -17,7 +17,7 @@
         /
         Statistics Drilldown (<?= $t->graph->resolveMyCategory() ?>)
     <?php else: ?>
-        IXP Port Graphs :: <?= $t->ee( $c->getFormattedName() ) ?>
+        <?= __( 'IXP Port Graphs :: :customer', [ 'customer' => $t->ee( $c->getFormattedName() ) ] ) ?>
     <?php endif; ?>
 <?php $this->append() ?>
 
@@ -26,7 +26,7 @@
         <div class="col-sm-12">
             <?= $t->alerts() ?>
             <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
-                <a class="navbar-brand" href="#">Graph Options:</a>
+                <a class="navbar-brand" href="#"><?= __( 'Graph Options:' ) ?></a>
 
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -37,16 +37,16 @@
                         <form class="navbar-form navbar-left form-inline d-block d-lg-flex">
                             <li class="nav-item mr-2">
                                 <div class="nav-link d-flex ">
-                                    <label for="category" class="mr-2">Type:</label>
+                                    <label for="category" class="mr-2"><?= __( 'Type:' ) ?></label>
                                     <select id="category" name="category" onchange="this.form.submit()" class="form-control">
-                                        <?php foreach( IXP\Services\Grapher\Graph::CATEGORY_DESCS as $cvalue => $cname ): ?>
+                                        <?php foreach( IXP\Services\Grapher\Graph::translateDescs( IXP\Services\Grapher\Graph::CATEGORY_DESCS ) as $cvalue => $cname ): ?>
                                             <option value="<?= $cvalue ?>" <?= $t->graph->category() === $cvalue ? 'selected="selected"' : '' ?>><?= $cname ?></option>
                                         <?php endforeach; ?>
                                     </select>
                                 </div>
                             </li>
                             <a class="btn btn-white float-right" href="<?= route( 'statistics@member', [ 'cust' => $t->c->id, 'category' => $t->graph->category() ] ) ?>">
-                                All Ports
+                                <?= __( 'All Ports' ) ?>
                             </a>
                         </form>
                     </ul>
@@ -60,7 +60,7 @@
             <h3>
                 <?php switch( get_class( $t->graph ) ):
                     case IXP\Services\Grapher\Graph\Customer::class: ?>
-                        Aggregate Statistics for All Peering Ports
+                        <?= __( 'Aggregate Statistics for All Peering Ports' ) ?>
                         <?php break;
                     case IXP\Services\Grapher\Graph\VirtualInterface::class: ?>
                         LAG
@@ -81,19 +81,17 @@
                         <?php endif;
                         break;
                     case IXP\Services\Grapher\Graph\PhysicalInterface::class: ?>
-                        Port:  <?= $t->ee( $t->graph->physicalInterface()->switchport->switcher->name ) ?> / <?= $t->ee( $t->graph->physicalInterface()->switchport->name ) ?>
+                        <?= __( 'Port: :switch / :port', [ 'switch' => $t->ee( $t->graph->physicalInterface()->switchport->switcher->name ), 'port' => $t->ee( $t->graph->physicalInterface()->switchport->name ) ] ) ?>
 
                         <?php if( $t->resellerMode() && $c->isReseller ): ?>
                             <br />
                             <small>
                                 <?php if( $t->graph->physicalInterface()->switchport->typePeering() ): ?>
-                                    Peering Port
+                                    <?= __( 'Peering Port' ) ?>
                                 <?php elseif( $t->graph->physicalInterface()->switchport->typeFanout() ): ?>
-                                    Fanout Port for <a href="<?= route( 'customer@overview', [ 'cust' => $t->graph->physicalInterface()->relatedInterface()->virtualInterface->customer->id ] ) ?>">
-                                        <?= $t->ee( $t->graph->physicalInterface()->relatedInterface()->virtualInterface->customer->abbreviatedName ) ?>
-                                    </a>
+                                    <?= __( 'Fanout Port for :customer', [ 'customer' => '<a href="' . route( 'customer@overview', [ 'cust' => $t->graph->physicalInterface()->relatedInterface()->virtualInterface->customer->id ] ) . '">' . $t->ee( $t->graph->physicalInterface()->relatedInterface()->virtualInterface->customer->abbreviatedName ) . '</a>' ] ) ?>
                                 <?php elseif( $t->graph->physicalInterface()->switchport->typeReseller() ): ?>
-                                    Reseller Uplink Port
+                                    <?= __( 'Reseller Uplink Port' ) ?>
                                 <?php endif; ?>
                             </small>
                         <?php endif;
@@ -106,7 +104,7 @@
                     <div class="col-sm-12 col-lg-6 mt-4">
                         <div class="card">
                             <div class="card-header">
-                                <h3><?= $pname ?> Graph</h3>
+                                <h3><?= IXP\Services\Grapher\Graph::periodGraphTitle( $pvalue ) ?></h3>
                             </div>
                             <div class="card-body">
                                 <p>

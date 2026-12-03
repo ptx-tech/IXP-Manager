@@ -5,19 +5,19 @@
 ?>
 
 <?php if( $c->typeAssociate() ): ?>
-    <span class="badge badge-warning tw:p-1">ASSOCIATE MEMBER</span>
+    <span class="badge badge-warning tw:p-1"><?= __( 'ASSOCIATE MEMBER' ) ?></span>
 <?php elseif( $c->typeProBono() ): ?>
-    <span class="badge badge-info">PROBONO MEMBER</span>
+    <span class="badge badge-info"><?= __( 'PROBONO MEMBER' ) ?></span>
 <?php elseif( $c->typeInternal() ): ?>
-    <span class="badge  badge-primary">INTERNAL INFRASTRUCTURE</span>
+    <span class="badge  badge-primary"><?= __( 'INTERNAL INFRASTRUCTURE' ) ?></span>
 <?php elseif( $c->typeFull() ): ?>
-    <span class="badge  badge-success">FULL MEMBER</span>
+    <span class="badge  badge-success"><?= __( 'FULL MEMBER' ) ?></span>
 <?php else: ?>
-    <span class="badge">UNKNOWN MEMBER TYPE</span>
+    <span class="badge"><?= __( 'UNKNOWN MEMBER TYPE' ) ?></span>
 <?php endif; ?>
 
 <?php if( $c->hasLeft() ): ?>
-    <span class="badge  badge-danger">ACCOUNT CLOSED</span>
+    <span class="badge  badge-danger"><?= __( 'ACCOUNT CLOSED' ) ?></span>
 <?php endif; ?>
 <?php if( $t->resellerMode() ): ?>
     <?php if( $c->isReseller ): ?>

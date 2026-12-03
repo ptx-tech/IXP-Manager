@@ -4,7 +4,7 @@
 ?>
 
 <?php $this->section( 'page-header-preamble' ) ?>
-    Trunk Graphs - <?= $t->ee( $t->graph->title() ) ?>
+    <?= __( 'Trunk Graphs - :trunk', [ 'trunk' => $t->ee( $t->graph->title() ) ] ) ?>
 <?php $this->append() ?>
 
 <?php $this->section( 'content' ) ?>
@@ -13,7 +13,7 @@
             <?= $t->alerts() ?>
             <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
                 <a class="navbar-brand" href="<?= route( "statistics@trunk" ) ?>">
-                    Graph Options:
+                    <?= __( 'Graph Options:' ) ?>
                 </a>
 
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
@@ -25,7 +25,7 @@
                         <form class="navbar-form navbar-left form-inline d-block d-lg-flex">
                             <li class="nav-item">
                                 <div class="nav-link d-flex ">
-                                    <label for="trunkid" class="col-sm-4 col-lg-4">Trunk:</label>
+                                    <label for="trunkid" class="col-sm-4 col-lg-4"><?= __( 'Trunk:' ) ?></label>
                                     <select id="form-select-trunkid" name="trunkid" class="form-control">
                                         <?php foreach( $t->graphs as $id => $name ): ?>
                                             <option value="<?= $id ?>" <?= $t->trunkid !== $id ?: 'selected="selected"' ?>><?= $name ?></option>
@@ -36,9 +36,9 @@
 
                             <li class="nav-item">
                                 <div class="nav-link d-flex ">
-                                    <label for="category" class="col-sm-4 col-lg-6">Category:</label>
+                                    <label for="category" class="col-sm-4 col-lg-6"><?= __( 'Category:' ) ?></label>
                                     <select id="form-select-category" name="category" class="form-control">
-                                        <?php foreach( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS as $cvalue => $cname ): ?>
+                                        <?php foreach( IXP\Services\Grapher\Graph::translateDescs( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS ) as $cvalue => $cname ): ?>
                                             <option value="<?= $cvalue ?>" <?= $t->category != $cvalue ?: 'selected="selected"' ?>><?= $cname ?></option>
                                         <?php endforeach; ?>
                                     </select>
@@ -54,7 +54,7 @@
                     <div class="col-md-12 col-lg-6 mt-4">
                         <div class="card">
                             <div class="card-header">
-                                <h3><?= IXP\Services\Grapher\Graph::resolvePeriod( $pvalue ) ?> Graph</h3>
+                                <h3><?= IXP\Services\Grapher\Graph::periodGraphTitle( $pvalue ) ?></h3>
                             </div>
                             <div class="card-body">
                                 <?= $t->graph->setPeriod( $pvalue )->renderer()->boxLegacy() ?>

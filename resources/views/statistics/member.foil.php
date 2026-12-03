@@ -10,14 +10,14 @@
             <?= $t->ee( $t->c->getFormattedName() ) ?>
         </a>
     <?php else: ?>
-        IXP Port Graphs :: <?= $t->ee( $t->c->getFormattedName() ) ?>
+        <?= __( 'IXP Port Graphs :: :customer', [ 'customer' => $t->ee( $t->c->getFormattedName() ) ] ) ?>
     <?php endif; ?>
 
-    / Statistics
+    / <?= __( 'Statistics' ) ?>
     (
-        <?= IXP\Services\Grapher\Graph::resolveCategory( $t->category ) ?>
+        <?= IXP\Services\Grapher\Graph::translateDesc( IXP\Services\Grapher\Graph::resolveCategory( $t->category ) ) ?>
         /
-        <?= IXP\Services\Grapher\Graph::resolvePeriod( $t->period ) ?>
+        <?= IXP\Services\Grapher\Graph::translateDesc( IXP\Services\Grapher\Graph::resolvePeriod( $t->period ) ) ?>
     )
 <?php $this->append() ?>
 
@@ -27,7 +27,7 @@
             <?= $t->alerts() ?>
             <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
                 <a class="navbar-brand">
-                    Graph Options:
+                    <?= __( 'Graph Options:' ) ?>
                 </a>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -37,9 +37,9 @@
                         <form class="navbar-form navbar-left form-inline d-block d-lg-flex"  action="<?= route( "statistics@member", [ "cust" => $t->c->id ] ) ?>" method="GET">
                             <li class="nav-item">
                                 <div class="nav-link d-flex ">
-                                    <label for="category" class="col-sm-4 col-lg-4">Type:</label>
+                                    <label for="category" class="col-sm-4 col-lg-4"><?= __( 'Type:' ) ?></label>
                                     <select id="category" name="category" onchange="" class="form-control">
-                                        <?php foreach( IXP\Services\Grapher\Graph::CATEGORY_DESCS as $cvalue => $cname ): ?>
+                                        <?php foreach( IXP\Services\Grapher\Graph::translateDescs( IXP\Services\Grapher\Graph::CATEGORY_DESCS ) as $cvalue => $cname ): ?>
                                             <option value="<?= $cvalue ?>" <?php if( $t->category === $cvalue ): ?> selected <?php endif; ?> ><?= $cname ?></option>
                                         <?php endforeach; ?>
                                     </select>
@@ -48,10 +48,10 @@
 
                             <li class="nav-item">
                                 <div class="nav-link d-flex ">
-                                    <label for="period" class="col-sm-4 col-lg-6">Period:</label>
+                                    <label for="period" class="col-sm-4 col-lg-6"><?= __( 'Period:' ) ?></label>
                                     <select id="period" name="period" onchange="" class="form-control">
                                         <option></option>
-                                        <?php foreach( IXP\Services\Grapher\Graph::PERIOD_DESCS as $pvalue => $pname ): ?>
+                                        <?php foreach( IXP\Services\Grapher\Graph::translateDescs( IXP\Services\Grapher\Graph::PERIOD_DESCS ) as $pvalue => $pname ): ?>
                                             <option value="<?= $pvalue ?>" <?php if( $t->period === $pvalue ): ?> selected <?php endif; ?>  ><?= $pname ?></option>
                                         <?php endforeach; ?>
                                     </select>
@@ -59,7 +59,7 @@
                             </li>
 
                             <li class="nav-item float-right ml-3">
-                                <input type="submit" class="btn btn-white" value="Show Graphs">
+                                <input type="submit" class="btn btn-white" value="<?= $t->ee( __( 'Show Graphs' ) ) ?>">
                                 <?php if( config('grapher.backends.sflow.enabled') && $t->grapher()->canAccessAllCustomerP2pGraphs() ): ?>
                                     <a class="btn btn-white ml-2" href="<?= route( 'statistics@p2p-table', [ 'custid' => $t->c->id ] ) ?>">
                                         <i class="fa fa-random"></i>&nbsp;&nbsp;P2P Graphs
@@ -76,9 +76,9 @@
                     <div class="card">
                         <div class="card-header d-flex">
                             <h3 class="mr-auto">
-                                Aggregate Peering Traffic
+                                <?= __( 'Aggregate Peering Traffic' ) ?>
                                 <?php if( $t->resellerMode() && $t->c->isReseller ): ?>
-                                    <small><em>(Peering ports only)</em></small>
+                                    <small><em><?= __( '(Peering ports only)' ) ?></em></small>
                                 <?php endif; ?>
                             </h3>
                             <div class="btn-group btn-group-sm my-auto">
@@ -117,7 +117,7 @@
                                 <div class="card mb-4">
                                     <div class="card-header d-flex">
                                         <h5 class="mr-auto">
-                                            LAG on <?= $t->ee( $pi->switchPort->switcher->cabinet->location->name ) ?>
+                                            <?= __( 'LAG on :location', [ 'location' => $t->ee( $pi->switchPort->switcher->cabinet->location->name ) ] ) ?>
                                             / <?= $t->ee( $pi->switchPort->switcher->name ) ?>
                                         </h5>
                                         <?php if( $vi->isGraphable() ): ?>
@@ -191,14 +191,12 @@
                                             <?php if( $t->resellerMode() && $t->c->isReseller ): ?>
                                                 <br />
                                                 <?php if( $pi->switchPort->typePeering() ): ?>
-                                                Peering Port
+                                                <?= __( 'Peering Port' ) ?>
                                                 <?php elseif( $pi->switchPort->typeFanout() ):
                                                     $cust = $pi->relatedInterface()->virtualInterface->customer?>
-                                                    Fanout Port for <a href="<?= route( 'customer@overview', [ 'cust' => $cust->id ] ) ?>">
-                                                    <?= $t->ee( $cust->abbreviatedName ) ?>
-                                                </a>
+                                                    <?= __( 'Fanout Port for :customer', [ 'customer' => '<a href="' . route( 'customer@overview', [ 'cust' => $cust->id ] ) . '">' . $t->ee( $cust->abbreviatedName ) . '</a>' ] ) ?>
                                                 <?php elseif( $pi->switchPort->typeReseller() ): ?>
-                                                    Reseller Uplink Port
+                                                    <?= __( 'Reseller Uplink Port' ) ?>
                                                 <?php endif; ?>
                                             <?php endif; ?>
                                         </small>

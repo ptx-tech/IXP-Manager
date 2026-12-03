@@ -912,6 +912,63 @@ abstract class Graph
     }
 
     /**
+     * Translate a period, category or protocol name from the *_DESCS constants
+     * for a template users see. The constants stay in English for everything
+     * else; this keeps each label a literal string that lang:extract can find.
+     *
+     * @param string $desc An English name from one of the *_DESCS constants
+     *
+     * @return string
+     */
+    public static function translateDesc( string $desc ): string
+    {
+        return match( $desc ) {
+            'Day'        => __( 'Day' ),
+            'Week'       => __( 'Week' ),
+            'Month'      => __( 'Month' ),
+            'Year'       => __( 'Year' ),
+            'Bits'       => __( 'Bits' ),
+            'Packets'    => __( 'Packets' ),
+            'Errors'     => __( 'Errors' ),
+            'Discards'   => __( 'Discards' ),
+            'Broadcasts' => __( 'Broadcasts' ),
+            'All'        => __( 'All' ),
+            default      => $desc,
+        };
+    }
+
+    /**
+     * translateDesc() over a whole *_DESCS array, keeping its keys
+     *
+     * @param array<string, string> $descs
+     *
+     * @return array<string, string>
+     */
+    public static function translateDescs( array $descs ): array
+    {
+        return array_map( static fn( string $desc ): string => self::translateDesc( $desc ), $descs );
+    }
+
+    /**
+     * The heading over one period's graph, as a whole phrase so that a
+     * translation can word it naturally rather than "<period> Graph".
+     *
+     * @param string $period One of the PERIOD_* identifiers
+     *
+     * @return string
+     */
+    public static function periodGraphTitle( string $period ): string
+    {
+        return match( $period ) {
+            self::PERIOD_DAY   => __( 'Day Graph' ),
+            self::PERIOD_WEEK  => __( 'Week Graph' ),
+            self::PERIOD_MONTH => __( 'Month Graph' ),
+            self::PERIOD_YEAR  => __( 'Year Graph' ),
+            default            => self::resolvePeriod( $period ) . ' Graph',
+        };
+    }
+
+    /**
      * Set the category we should use
      *
      * @param string $category_value

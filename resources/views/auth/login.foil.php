@@ -1,7 +1,7 @@
 <?php $this->layout( 'layouts/ixpv4' ) ?>
 
 <?php $this->section( 'page-header-preamble' ) ?>
-    Login to <?= $t->ee( config( "identity.sitename" ) ) ?>
+    <?= __( 'Login to :site', [ 'site' => $t->ee( config( "identity.sitename" ) ) ] ) ?>
 <?php $this->append() ?>
 
 <?php $this->section( 'content' ) ?>
