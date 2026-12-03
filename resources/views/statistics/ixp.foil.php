@@ -31,9 +31,11 @@
                                     </select>
                                 </div>
                             </li>
-                            <a class="btn btn-white float-right" href="<?= route( 'statistics@infrastructure' ) ?>">
-                                Per-Infrastructure Graphs
-                            </a>
+                            <?php if( is_numeric( config( 'grapher.access.infrastructure' ) ) && ixp_min_auth( (int)config( 'grapher.access.infrastructure' ) ) ): ?>
+                                <a class="btn btn-white float-right" href="<?= route( 'statistics@infrastructure' ) ?>">
+                                    Per-Infrastructure Graphs
+                                </a>
+                            <?php endif; ?>
                         </form>
                     </ul>
                 </div>
