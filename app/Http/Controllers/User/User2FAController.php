@@ -213,8 +213,11 @@ class User2FAController extends Controller
     {
         $google2fa = app( 'pragmarx.google2fa' );
 
+        // The issuer opens the otpauth label, where a colon separates it from the
+        // account name, so a colon in the site name would split it in authenticator
+        // apps and disagree with the issuer parameter.
         return $google2fa->getQRCodeInline(
-            config( 'identity.sitename' ),
+            str_replace( ':', '', config( 'identity.sitename' ) ),
             $user->email,
             $user->user2FA->secret
         );
