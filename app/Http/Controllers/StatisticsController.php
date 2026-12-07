@@ -526,8 +526,14 @@ class StatisticsController extends Controller
      */
     public function p2pPrepare( Request $request, ?Customer $customer, ?VlanInterface $dstVli = null ): array
     {
-        if( !$customer ) {
+        if( !$customer && Auth::check() ) {
             $customer = Auth::user()->customer;
+        }
+
+        // A signed-out visitor has no member to default to: refuse, as member() does,
+        // rather than fail on a null user.
+        if( !$customer ) {
+            abort( 403, "You are not authorised to view this member's graphs." );
         }
 
         $requestCategory = Graph::processParameterCategory( $request->category, true );
