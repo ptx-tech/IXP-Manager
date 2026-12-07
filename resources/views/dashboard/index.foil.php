@@ -7,7 +7,7 @@
 ?>
 
 <?php $this->section( 'page-header-preamble' ) ?>
-  Your <?= $t->ee( config('identity.sitename' ) ) ?> Dashboard
+  <?= __( 'Your :site Dashboard', [ 'site' => $t->ee( config( 'identity.sitename' ) ) ] ) ?>
 <?php $this->append() ?>
 
 <?php $this->section('content') ?>

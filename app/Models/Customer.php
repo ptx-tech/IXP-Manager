@@ -986,6 +986,23 @@ class Customer extends Model
     }
 
     /**
+     * The peering policy as users read it, translated. The stored value stays
+     * the English keyword.
+     *
+     * @return string
+     */
+    public function peeringPolicyLabel(): string
+    {
+        return match( $this->peeringpolicy ) {
+            self::PEERING_POLICY_OPEN      => __( 'Open' ),
+            self::PEERING_POLICY_SELECTIVE => __( 'Selective' ),
+            self::PEERING_POLICY_MANDATORY => __( 'Mandatory' ),
+            self::PEERING_POLICY_CLOSED    => __( 'Closed' ),
+            default                        => (string)$this->peeringpolicy,
+        };
+    }
+
+    /**
      * Turn the database integer representation of the status into text
      *
      * @return string

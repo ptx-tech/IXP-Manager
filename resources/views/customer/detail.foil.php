@@ -39,7 +39,7 @@
                             </a>
 
                             <span class="tw:text-gray-600">
-                                - joined <?= \Carbon\Carbon::parse( $c->datejoin )->format('Y') ?>
+                                - <?= __( 'joined :year', [ 'year' => \Carbon\Carbon::parse( $c->datejoin )->format( 'Y' ) ] ) ?>
                             </span>
                         </p>
 
@@ -55,7 +55,7 @@
 
                                 <?php if( $c->peeringpolicy !== \IXP\Models\Customer::PEERING_POLICY_OPEN ): ?>
                                     <span class="tw:inline-block tw:border-1 tw:border-gray-600 tw:p-1 tw:rounded-full tw:text-gray-600 tw:uppercase tw:text-sm tw:px-3 tw:py-1 tw:mr-3">
-                                        <?= $t->ee( $c->peeringpolicy ) ?>
+                                        <?= $t->ee( $c->peeringPolicyLabel() ) ?>
                                     </span>
                                 <?php endif; ?>
                             </p>
@@ -171,7 +171,7 @@
                                         <?php endif; ?>
 
                                         <p class="tw:text-grey-dark tw:text-sm">
-                                            <?= $vi->numberPublicVlans() > 1 ? $t->ee( $vli->vlan->name ) : 'IP Addresses' ?>
+                                            <?= $vi->numberPublicVlans() > 1 ? $t->ee( $vli->vlan->name ) : __( 'IP Addresses' ) ?>
                                         </p>
 
                                         <p class="tw:text-grey-darker tw:text-base">
@@ -208,7 +208,7 @@
                                             <?php else: ?>
                                                 <span class="tw:inline-block tw:border-1 tw:border-red-lighter tw:p-1 tw:rounded-full tw:text-red-lighter tw:font-semibold tw:uppercase tw:text-sm tw:px-3 tw:py-1 tw:mr-2">
                                             <?php endif; ?>
-                                                Route Server
+                                                <?= __( 'Route Server' ) ?>
                                             </span>
                                         <?php endif; ?>
 

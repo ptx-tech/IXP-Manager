@@ -7,7 +7,7 @@
 
 <?php $this->section( 'page-header-preamble' ) ?>
     <?= $t->ee( $cb->graph_title ) ?>
-    (<?= IXP\Services\Grapher\Graph::resolveCategory( $t->category ) ?>)
+    (<?= IXP\Services\Grapher\Graph::translateDesc( IXP\Services\Grapher\Graph::resolveCategory( $t->category ) ) ?>)
 <?php $this->append() ?>
 
 <?php $this->section('content') ?>
@@ -16,7 +16,7 @@
             <?= $t->alerts() ?>
             <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
                 <a class="navbar-brand">
-                    Core Bundle:
+                    <?= __( 'Core Bundle:' ) ?>
                 </a>
                 <div>
                     <form class="navbar-form navbar-left form-inline d-block d-lg-flex"  action="<?= route( "statistics@core-bundle", [ "cb" => $cb->id ] ) ?>" method="GET">
@@ -52,14 +52,14 @@
 
             <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
                 <a class="navbar-brand">
-                    Graph Options:
+                    <?= __( 'Graph Options:' ) ?>
                 </a>
                 <div class="collapse navbar-collapse" id="navbarNavDropdown">
                     <ul class="navbar-nav">
                         <form class="navbar-form navbar-left form-inline d-block d-lg-flex"  action="<?= route( "statistics@core-bundle", [ "cb" => $cb->id ] ) ?>" method="GET">
                             <li class="nav-item">
                                 <div class="nav-link d-flex ">
-                                    <label for="category" class="col-sm-4 col-lg-4">Side:</label>
+                                    <label for="category" class="col-sm-4 col-lg-4"><?= __( 'Side:' ) ?></label>
                                     <select id="form-select-side" name="category" class="form-control">
                                         <?php foreach( [ 'a' => 'A', 'b' => 'B' ] as $svalue => $sname ): ?>
                                             <option value="<?= $svalue ?>" <?php if( $t->graph->side() === $svalue ): ?> selected <?php endif; ?> ><?= $sname ?></option>
@@ -70,9 +70,9 @@
 
                             <li class="nav-item">
                                 <div class="nav-link d-flex ">
-                                    <label for="category" class="col-sm-4 col-lg-4">Type:</label>
+                                    <label for="category" class="col-sm-4 col-lg-4"><?= __( 'Type:' ) ?></label>
                                     <select id="form-select-category" name="category" class="form-control">
-                                        <?php foreach( $t->categories as $cvalue => $cname ): ?>
+                                        <?php foreach( IXP\Services\Grapher\Graph::translateDescs( $t->categories ) as $cvalue => $cname ): ?>
                                             <option value="<?= $cvalue ?>" <?php if( $t->category === $cvalue ): ?> selected <?php endif; ?> ><?= $cname ?></option>
                                         <?php endforeach; ?>
                                     </select>
@@ -94,7 +94,7 @@
                         <div class="card">
                             <div class="card-header d-flex">
                                 <h3 class="mr-auto">
-                                  <?= $pname ?>
+                                  <?= IXP\Services\Grapher\Graph::translateDesc( $pname ) ?>
                                 </h3>
                             </div>
                             <div class="card-body">
@@ -143,9 +143,7 @@
         <div class="d-flex align-items-center">
             <div class="text-center"><i class="fa fa-info-circle fa-2x "></i></div>
             <div class="col-sm-12">
-                Core bundle graphs shows traffic between our switches - this can between inter-switch links
-                between switches within the same facility or between switches connecting facilities together.
-                More details in <a href="https://docs.ixpmanager.org/latest/grapher/introduction/">the documentation</a>.
+                <?= __( 'Core bundle graphs shows traffic between our switches - this can between inter-switch links between switches within the same facility or between switches connecting facilities together. More details in :link.', [ 'link' => '<a href="https://docs.ixpmanager.org/latest/grapher/introduction/">' . __( 'the documentation' ) . '</a>' ] ) ?>
             </div>
         </div>
     </div>

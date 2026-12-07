@@ -4,7 +4,7 @@
 ?>
 
 <?php $this->section( 'page-header-preamble' ) ?>
-    <?= $t->ee( config( 'identity.orgname' ) ) ?> Public Traffic Statistics
+    <?= __( ':ixp Public Traffic Statistics', [ 'ixp' => $t->ee( config( 'identity.orgname' ) ) ] ) ?>
 <?php $this->append() ?>
 
 <?php $this->section( 'content' ) ?>
@@ -13,7 +13,7 @@
             <?= $t->alerts() ?>
             <nav id="filter-row" class="navbar navbar-expand-lg navbar-light bg-light mb-4 shadow-sm">
                 <a class="navbar-brand" href="<?= route( "statistics@ixp" ) ?>">
-                    Graph Options:
+                    <?= __( 'Graph Options:' ) ?>
                 </a>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarTogglerDemo01" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -23,9 +23,9 @@
                         <form class="navbar-form navbar-left form-inline d-block d-lg-flex">
                             <li class="nav-item">
                                 <div class="nav-link d-flex ">
-                                    <label for="period" class="col-sm-2 col-lg-6">Category:</label>
+                                    <label for="period" class="col-sm-2 col-lg-6"><?= __( 'Category:' ) ?></label>
                                     <select id="form-select-category" name="category" class="form-control">
-                                        <?php foreach( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS as $cvalue => $cname ): ?>
+                                        <?php foreach( IXP\Services\Grapher\Graph::translateDescs( IXP\Services\Grapher\Graph::CATEGORIES_BITS_PKTS_DESCS ) as $cvalue => $cname ): ?>
                                             <option value="<?= $cvalue ?>" <?= $t->category !== $cvalue ?: 'selected="selected"' ?>><?= $cname ?></option>
                                         <?php endforeach; ?>
                                     </select>
@@ -33,7 +33,7 @@
                             </li>
                             <?php if( is_numeric( config( 'grapher.access.infrastructure' ) ) && ixp_min_auth( (int)config( 'grapher.access.infrastructure' ) ) ): ?>
                                 <a class="btn btn-white float-right" href="<?= route( 'statistics@infrastructure' ) ?>">
-                                    Per-Infrastructure Graphs
+                                    <?= __( 'Per-Infrastructure Graphs' ) ?>
                                 </a>
                             <?php endif; ?>
                         </form>
@@ -47,7 +47,7 @@
                         <div class="card mb-4">
                             <div class="card-header">
                                 <h3>
-                                    <?= IXP\Services\Grapher\Graph::resolvePeriod( $pvalue ) ?> Graph
+                                    <?= IXP\Services\Grapher\Graph::periodGraphTitle( $pvalue ) ?>
                                 </h3>
                             </div>
                             <div class="card-body">
